@@ -1,4 +1,4 @@
-package com.example.demo.repository.interfaces.custom;
+package com.example.demo.repository.custom;
 
 import com.example.demo.model.Post;
 

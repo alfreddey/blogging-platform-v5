@@ -5,7 +5,7 @@ import static org.mockito.Mockito.*;
 
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.Post;
-import com.example.demo.repository.interfaces.PostRepository;
+import com.example.demo.repository.PostRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentMatchers;

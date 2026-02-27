@@ -1,7 +1,7 @@
 package com.example.demo.initializer;
 
 import com.example.demo.model.User;
-import com.example.demo.repository.interfaces.UserRepository;
+import com.example.demo.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

@@ -1,7 +1,7 @@
-package com.example.demo.repository.interfaces;
+package com.example.demo.repository;
 
 import com.example.demo.model.User;
-import com.example.demo.repository.interfaces.custom.CustomUserRepository;
+import com.example.demo.repository.custom.CustomUserRepository;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 

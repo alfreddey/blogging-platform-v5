@@ -2,7 +2,7 @@ package com.example.demo.service;
 
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.User;
-import com.example.demo.repository.interfaces.UserRepository;
+import com.example.demo.repository.UserRepository;
 import com.example.demo.service.interfaces.UserService;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;

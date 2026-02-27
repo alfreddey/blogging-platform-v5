@@ -3,7 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.dto.ApiResponse;
 import com.example.demo.dto.UserRequest;
 import com.example.demo.model.User;
-import com.example.demo.repository.interfaces.UserRepository;
+import com.example.demo.repository.UserRepository;
 import com.example.demo.security.JwtUtil;
 import com.example.demo.service.TokenBlacklistService;
 import jakarta.servlet.http.HttpServletRequest;

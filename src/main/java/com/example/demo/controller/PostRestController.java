@@ -14,7 +14,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequestMapping("${api.base-url}/posts")
@@ -33,8 +35,8 @@ public class PostRestController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "List of posts retrieved successfully")
     })
     @GetMapping
-    public ApiResponse<List<PostResponse>> getAll(@RequestParam (defaultValue = "0") int page, @RequestParam(defaultValue = "4") int size, @RequestParam(defaultValue = "id") String sortBy) {
-        var posts = postService.getAll(page, size, sortBy)
+    public ApiResponse<List<PostResponse>> getAll(@RequestParam (defaultValue = "0") int page, @RequestParam(defaultValue = "4") int size, @RequestParam(defaultValue = "id") String sortBy) throws ExecutionException, InterruptedException {
+        var posts = postService.getAll(page, size, sortBy).get()
                 .stream()
                 .map(postMapper::toResponse)
                 .toList();
@@ -49,8 +51,8 @@ public class PostRestController {
     })
     @GetMapping("/{postId}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<PostResponse> getById(@Valid @PathVariable String postId) {
-        return new ApiResponse<>(HttpStatus.OK, "Post retrieved successfully", postMapper.toResponse(postService.getById(postId)));
+    public ApiResponse<PostResponse> getById(@Valid @PathVariable String postId) throws ExecutionException, InterruptedException {
+        return new ApiResponse<>(HttpStatus.OK, "Post retrieved successfully", postMapper.toResponse(postService.getById(postId).get()));
     }
 
     @Operation(summary = "Create a new post", description = "Saves a new post and syncs it to the cache.")
@@ -58,10 +60,10 @@ public class PostRestController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "Post created successfully")
     })
     @PostMapping
-    public ApiResponse<PostResponse> create(@Valid @RequestBody PostRequest request) {
+    public ApiResponse<PostResponse> create(@Valid @RequestBody PostRequest request) throws ExecutionException, InterruptedException {
         var post = postMapper.toEntity(request);
 
-        return new ApiResponse<>(HttpStatus.CREATED, "Post created successfully", postMapper.toResponse(postService.create(post)));
+        return new ApiResponse<>(HttpStatus.CREATED, "Post created successfully", postMapper.toResponse(postService.create(post).get()));
     }
 
     @Operation(summary = "Delete a post", description = "Removes a post from both database and cache.")
@@ -69,8 +71,8 @@ public class PostRestController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Post deleted successfully")
     })
     @DeleteMapping("/{postId}")
-    public ApiResponse<Void> delete(@Valid @PathVariable String postId) {
-        postService.delete(postId);
+    public ApiResponse<Void> delete(@Valid @PathVariable String postId) throws ExecutionException, InterruptedException {
+        postService.delete(postId).get();
         return new ApiResponse<>(HttpStatus.OK, "Post deleted successfully", null);
     }
 
@@ -80,8 +82,8 @@ public class PostRestController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Post not found")
     })
     @PatchMapping("/{postId}/content")
-    public ApiResponse<PostResponse> updatePostContent(@Valid @PathVariable String postId, @RequestBody PostRequest request) {
-        var post = postService.updatePostContent(postId, request.getContent());
+    public ApiResponse<PostResponse> updatePostContent(@Valid @PathVariable String postId, @RequestBody PostRequest request) throws ExecutionException, InterruptedException {
+        var post = postService.updatePostContent(postId, request.getContent()).get();
 
         return new ApiResponse<>(HttpStatus.OK, "Post content updated successfully", postMapper.toResponse(post));
     }
@@ -95,8 +97,8 @@ public class PostRestController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "No post matches the query")
     })
     @GetMapping("/search")
-    public ApiResponse<PostResponse> searchPost(@Valid @RequestParam String query) {
-        var post = postService.findByTitle(query);
+    public ApiResponse<PostResponse> searchPost(@Valid @RequestParam String query) throws ExecutionException, InterruptedException {
+        var post = postService.findByTitle(query).get();
 
         return new ApiResponse<>(HttpStatus.OK, "Post found successfully", postMapper.toResponse(post));
     }

@@ -6,7 +6,6 @@ import static org.mockito.Mockito.*;
 
 import com.example.demo.model.Comment;
 import com.example.demo.model.Post;
-import com.example.demo.repository.interfaces.CommentRepositoryImpl;
 import org.bson.Document;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

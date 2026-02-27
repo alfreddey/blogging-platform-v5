@@ -5,7 +5,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import com.example.demo.model.User;
-import com.example.demo.repository.interfaces.custom.CustomUserRepositoryImpl;
+import com.example.demo.repository.custom.CustomUserRepositoryImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

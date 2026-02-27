@@ -1,4 +1,4 @@
-package com.example.demo.repository.interfaces;
+package com.example.demo.repository;
 
 import com.example.demo.model.Comment;
 import org.springframework.stereotype.Repository;
