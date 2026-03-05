@@ -45,7 +45,6 @@ public class MongoPostService implements PostService {
 
     @Async
     @CachePut(key = "#result.id")
-    @Transactional
     @Override
     public CompletableFuture<Post> create(Post post) {
         return CompletableFuture.completedFuture(postRepository.save(post));
@@ -53,7 +52,6 @@ public class MongoPostService implements PostService {
 
     @Async
     @CacheEvict(key = "#postId")
-    @Transactional
     @Override
     public CompletableFuture<Void> delete(String postId) {
         postRepository.deleteById(postId);
@@ -62,7 +60,6 @@ public class MongoPostService implements PostService {
 
     @Async
     @CachePut(key = "#postId")
-    @Transactional
     @Override
     public CompletableFuture<Post> updatePostContent(String postId, String content) {
         var updatedPost = postRepository.updatePostContent(postId, content);

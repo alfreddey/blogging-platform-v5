@@ -50,7 +50,6 @@ public class PostRestController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Post not found")
     })
     @GetMapping("/{postId}")
-    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<PostResponse> getById(@Valid @PathVariable String postId) throws ExecutionException, InterruptedException {
         return new ApiResponse<>(HttpStatus.OK, "Post retrieved successfully", postMapper.toResponse(postService.getById(postId).get()));
     }
